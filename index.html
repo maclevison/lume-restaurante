@@ -117,8 +117,8 @@ section{position:relative}
 /* manifesto */
 .manifesto{padding:0 0 clamp(100px,12vw,180px)}
 .mf-stage{position:relative;height:100svh;min-height:600px;display:grid;place-items:center;overflow:hidden;padding:0 var(--pad)}
-.mf-bg{position:absolute;inset:-8% 0;background:url(assets/img/salao-velas.jpg) center/cover}
-.mf-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,var(--bg) 0%,rgb(14 12 10/.82) 22%,rgb(14 12 10/.82) 78%,var(--bg) 100%)}
+.mf-bg{position:absolute;inset:-8% 0;transition:opacity 1.6s ease;background:url(assets/img/salao-velas.jpg) center/cover}
+.mf-stage::after{content:"";position:absolute;inset:0;background:rgb(14 12 10/.74)}
 .mf-in{position:relative;z-index:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:clamp(28px,4vw,48px)}
 .manifesto .label{color:var(--bone)}
 .manifesto p.big{font:400 clamp(28px,3.8vw,62px)/1.26 var(--serif);letter-spacing:-.005em;max-width:36ch;text-wrap:balance}
@@ -126,6 +126,8 @@ section{position:relative}
 .manifesto .w{white-space:nowrap}
 .manifesto .c{opacity:var(--o,1)}
 html.js .manifesto .c{--o:.32}
+html.js .mf-bg{opacity:0}
+html.js .mf-bg.in{opacity:1}
 .manifesto-foot{padding:0 var(--pad)}
 .manifesto-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin-top:clamp(80px,10vw,140px);padding-top:28px;border-top:1px solid var(--line)}
 .manifesto-foot b{display:block;font:400 clamp(44px,5vw,72px)/1 var(--serif);margin-bottom:8px}
@@ -291,6 +293,7 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
   html.js [data-rise]{opacity:1;transform:none}
   html.js [data-img]{clip-path:none}
   html.js .manifesto .c{--o:1}
+  html.js .mf-bg{opacity:1}
   .ch figure img{transform:none}
 }
 </style>
@@ -621,6 +624,7 @@ addEventListener('DOMContentLoaded', () => {
     document.querySelectorAll('[data-split]').forEach(h => h.classList.add('revealed'));
     document.querySelectorAll('[data-rise]').forEach(e => { e.style.opacity = 1; e.style.transform = 'none'; });
     document.querySelectorAll('[data-img]').forEach(e => e.style.clipPath = 'none');
+    document.querySelector('.mf-bg').classList.add('in');
     return;
   }
 
@@ -667,6 +671,7 @@ addEventListener('DOMContentLoaded', () => {
   const chars = scrub.querySelectorAll('.c'), N = chars.length, soft = 14; // chars in the fade edge
   const paint = pr => { const head = pr * (N + soft); chars.forEach((c, i) => c.style.setProperty('--o', Math.min(1, Math.max(.32, .32 + (head - i) / soft * .68)))); };
   ScrollTrigger.create({ trigger: '.mf-stage', start: 'top top', end: '+=140%', pin: true, scrub: .6, onUpdate: s => paint(s.progress) });
+  ScrollTrigger.create({ trigger: '.manifesto', start: 'top 55%', end: 'max', toggleClass: { targets: '.mf-bg', className: 'in' }, once: true });
   gsap.to('.mf-bg', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.manifesto', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* counters */
