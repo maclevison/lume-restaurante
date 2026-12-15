@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-PT">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Lume · Cozinha de fogo e mar · São Paulo</title>
-<meta name="description" content="Lume é um restaurante de menu degustação em São Paulo. Nove tempos cozidos na brasa, peixe do dia e vinhos de pequenos produtores.">
+<title>Lume · Cozinha de fogo e mar · Lisboa</title>
+<meta name="description" content="Lume é um restaurante de menu de degustação em Lisboa. Nove tempos cozidos na brasa, peixe do dia e vinhos de pequenos produtores.">
 <meta name="theme-color" content="#0e0c0a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -36,7 +36,7 @@ p{text-wrap:pretty}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:999;background:var(--bone);color:var(--bg);padding:10px 16px}
 :focus-visible{outline:1px solid var(--ember);outline-offset:4px}
 .label{font:400 12px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--smoke)}
-.num{font-variant-numeric:tabular-nums}
+.num{font-variant-numeric:tabular-nums!important}
 
 /* grain */
 .grain{position:fixed;inset:-50%;z-index:90;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(4) infinite}
@@ -76,9 +76,9 @@ header.top.hide{transform:translateY(-110%)}
 .top nav ul{display:flex;gap:34px;list-style:none;font-size:13px;letter-spacing:.06em}
 .top nav a{position:relative;padding:6px 0}
 .top nav a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .6s var(--ease)}
-.top nav a:hover::after{transform:scaleX(1);transform-origin:left}
+@media (hover:hover){.top nav a:hover::after{transform:scaleX(1);transform-origin:left}}
 .top .book{font-size:13px;letter-spacing:.06em;padding:12px 20px;border:1px solid currentColor;border-radius:999px;transition:background .4s var(--ease),color .4s}
-.top .book:hover{background:#fff;color:#000}
+@media (hover:hover){.top .book:hover{background:#fff;color:#000}}
 .menu-btn{display:none;font-size:13px;letter-spacing:.08em;background:none;border:0;cursor:pointer;padding:8px 0}
 
 /* mobile drawer */
@@ -137,10 +137,10 @@ html.js .mf-bg.in{opacity:1}
 .menu-list{list-style:none;border-top:1px solid var(--line)}
 .dish{display:grid;grid-template-columns:70px 1fr auto;align-items:baseline;gap:24px;padding:30px 0;border-bottom:1px solid var(--line);position:relative;cursor:default}
 .dish::before{content:"";position:absolute;inset:0;background:var(--bg-2);transform:scaleY(0);transform-origin:bottom;transition:transform .6s var(--ease);z-index:-1}
-.dish:hover::before{transform:scaleY(1)}
+@media (hover:hover){.dish:hover::before{transform:scaleY(1)}}
 .dish .n{font-size:13px;color:var(--smoke)}
 .dish h3{font-size:clamp(24px,2.4vw,36px);transition:transform .6s var(--ease),color .3s}
-.dish:hover h3{transform:translateX(14px)}
+@media (hover:hover){.dish:hover h3{transform:translateX(14px)}}
 .dish p{grid-column:2;font-size:15px;color:var(--smoke);margin-top:6px;max-width:560px}
 .dish .tag{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);text-align:right}
 .menu-foot{display:grid;grid-template-columns:1fr 1fr 1fr;gap:40px;margin-top:56px}
@@ -212,7 +212,7 @@ html.js .mf-bg.in{opacity:1}
 .r-info b{display:block;font-weight:500;color:var(--bg);margin-bottom:4px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
 .btn-dark{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:14px;height:62px;padding:0 34px;border-radius:999px;background:var(--bg);color:var(--bone);border:0;cursor:pointer;font-size:15px;letter-spacing:.04em}
 .btn-dark::before{content:"";position:absolute;inset:0;background:var(--ember);transform:translateY(101%);transition:transform .6s var(--ease)}
-.btn-dark:hover::before{transform:none}
+@media (hover:hover){.btn-dark:hover::before{transform:none}}
 .btn-dark>*{position:relative}
 .btn-dark .spin{width:14px;height:14px;border-radius:50%;border:1.5px solid #efe7da55;border-top-color:var(--bone);animation:spin .7s linear infinite;display:none}
 .btn-dark.loading .spin{display:block}
@@ -227,11 +227,11 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 .f-grid ul{list-style:none;display:flex;flex-direction:column;gap:8px}
 .f-grid .label{display:block;margin-bottom:18px}
 .f-grid a{transition:color .2s}
-.f-grid a:hover{color:var(--ember)}
+@media (hover:hover){.f-grid a:hover{color:var(--ember)}}
 .news{display:flex;border-bottom:1px solid var(--line-2);margin-top:22px;max-width:380px}
 .news input{flex:1;background:none;border:0;padding:12px 0;outline:none;font-size:15px}
 .news button{background:none;border:0;cursor:pointer;font-size:13px;letter-spacing:.08em;color:var(--bone-soft);padding:0 4px}
-.news button:hover{color:var(--ember)}
+@media (hover:hover){.news button:hover{color:var(--ember)}}
 .f-word{font:400 clamp(140px,32vw,560px)/.8 var(--serif);letter-spacing:-.04em;text-align:center;margin:60px 0 0;padding-bottom:.08em;color:var(--bg-3);white-space:nowrap;line-height:.85}
 .f-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:12px;color:var(--smoke);padding-top:20px;border-top:1px solid var(--line)}
 
@@ -276,7 +276,7 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 .r-cta p{color:#4a433c;max-width:360px}
 /* reservation sheet (shared model, ported from Ferro) */
 .rs-bg{position:fixed;inset:0;z-index:80;background:#0e0c0aa6;backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .5s}
-.rs{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(520px,100%);background:var(--rs-bg);color:var(--rs-ink);padding:28px clamp(22px,3vw,40px);overflow-y:auto;transform:translateX(100%);transition:transform .8s cubic-bezier(.16,1,.3,1);visibility:hidden;font-family:var(--rs-sans)}
+.rs{position:fixed;top:0;right:0;bottom:0;z-index:81;width:min(520px,100%);background:var(--rs-bg);color:var(--rs-ink);padding:28px clamp(22px,3vw,40px);overflow-y:auto;overscroll-behavior:contain;transform:translateX(100%);transition:transform .8s cubic-bezier(.16,1,.3,1);visibility:hidden;font-family:var(--rs-sans)}
 .rs-open .rs-bg{opacity:1;pointer-events:auto}
 .rs-open .rs{transform:none;visibility:visible}
 .rs-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:40px}
@@ -284,25 +284,25 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 .rs h2{font:400 52px/1 var(--rs-serif);margin-bottom:10px;letter-spacing:-.01em}
 .rs-intro{color:var(--rs-soft);font-size:15px;margin-bottom:32px}
 .rs-x{background:none;border:1px solid var(--rs-line);width:44px;height:44px;border-radius:50%;cursor:pointer;display:grid;place-items:center;color:inherit;transition:transform .5s cubic-bezier(.16,1,.3,1),background .3s}
-.rs-x:hover{transform:rotate(90deg);background:var(--rs-hover)}
+@media (hover:hover){.rs-x:hover{transform:rotate(90deg);background:var(--rs-hover)}}
 .rs-f{margin-bottom:28px}
 .rs-step{display:flex;align-items:center;border:1px solid var(--rs-line);width:max-content}
 .rs-step button{width:52px;height:52px;background:none;border:0;cursor:pointer;font-size:20px;color:inherit;transition:background .2s}
-.rs-step button:hover{background:var(--rs-hover)}
+@media (hover:hover){.rs-step button:hover{background:var(--rs-hover)}}
 .rs-step button:disabled{opacity:.3;cursor:default}
 .rs-step output{width:64px;text-align:center;font:500 20px var(--rs-sans);font-variant-numeric:lining-nums tabular-nums}
 .rs-days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
 .rs-day{border:1px solid var(--rs-line);background:none;cursor:pointer;padding:10px 0;display:flex;flex-direction:column;align-items:center;gap:2px;color:inherit;transition:background .25s,color .25s,border-color .25s}
 .rs-day small{font:500 10px var(--rs-sans);text-transform:uppercase;letter-spacing:.08em;color:var(--rs-mute)}
 .rs-day b{font:400 24px/1.1 var(--rs-serif);font-variant-numeric:lining-nums}
-.rs-day:hover:not(:disabled){border-color:var(--rs-ink)}
+@media (hover:hover){.rs-day:hover:not(:disabled){border-color:var(--rs-ink)}}
 .rs-day[aria-pressed=true]{background:var(--rs-ink);color:var(--rs-bg);border-color:var(--rs-ink)}
 .rs-day[aria-pressed=true] small{color:inherit;opacity:.7}
 .rs-day:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
 .rs-times{display:flex;flex-wrap:wrap;gap:6px}
 .rs-time{border:1px solid var(--rs-line);background:none;cursor:pointer;padding:10px 14px;font:500 13px var(--rs-sans);color:inherit;transition:background .25s,color .25s}
 .rs-time[aria-pressed=true]{background:var(--rs-ink);color:var(--rs-bg)}
-.rs-time:hover:not([aria-pressed=true]){border-color:var(--rs-ink)}
+@media (hover:hover){.rs-time:hover:not([aria-pressed=true]){border-color:var(--rs-ink)}}
 .rs-hint{font-size:14px;color:var(--rs-mute)}
 .rs-inp{width:100%;border:0;border-bottom:1px solid var(--rs-line);background:none;padding:10px 0 12px;font:400 18px var(--rs-sans);outline:none;color:inherit;border-radius:0;transition:border-color .3s}
 .rs-inp:focus{border-color:var(--rs-ink)}
@@ -315,11 +315,11 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 .rs-sum p b{font-weight:500;color:var(--rs-ink)}
 .rs-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;gap:12px;height:52px;padding:0 26px;border-radius:var(--rs-radius);border:1px solid var(--rs-ink);background:var(--rs-ink);color:var(--rs-bg);font:500 13px var(--rs-sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
 .rs-btn::before{content:"";position:absolute;inset:0;background:var(--rs-acc);transform:scaleY(0);transform-origin:bottom;transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.rs-btn:hover{border-color:var(--rs-acc)}
-.rs-btn:hover::before{transform:none}
+@media (hover:hover){.rs-btn:hover{border-color:var(--rs-acc)}}
+@media (hover:hover){.rs-btn:hover::before{transform:none}}
 .rs-btn>*{position:relative}
 .rs-btn .ar{transition:transform .55s cubic-bezier(.16,1,.3,1)}
-.rs-btn:hover .ar{transform:translateX(4px)}
+@media (hover:hover){.rs-btn:hover .ar{transform:translateX(4px)}}
 .rs-spin{width:14px;height:14px;border-radius:50%;border:1.5px solid currentColor;border-top-color:transparent;animation:rs-spin .7s linear infinite;display:none}
 .loading .rs-spin{display:block}
 @keyframes rs-spin{to{transform:rotate(360deg)}}
@@ -329,7 +329,7 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 .sent .rs-body{display:none}
 .sent .rs-ok{display:block}
 @media (max-width:560px){.rs-days{grid-template-columns:repeat(4,1fr)}.rs-two{grid-template-columns:1fr}}
-.mac-credit{display:inline-flex;align-items:center;gap:8px;opacity:.75;transition:opacity .3s}.mac-credit:hover{opacity:1}.mac-credit svg{height:18px;width:auto;display:block}
+.mac-credit{display:inline-flex;align-items:center;gap:8px;opacity:.75;transition:opacity .3s}@media (hover:hover){.mac-credit:hover{opacity:1}}.mac-credit svg{height:18px;width:auto;display:block}
 </style>
 <!-- ponytail: CDN pins; bundle via npm for production -->
 <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js" defer></script>
@@ -337,7 +337,7 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.30/dist/lenis.min.js" defer></script>
 </head>
 <body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
 <div class="grain" aria-hidden="true"></div>
 <div class="cursor" aria-hidden="true"><span></span></div>
 <div class="progress" aria-hidden="true"></div>
@@ -374,25 +374,25 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
     <li><a href="#vinhos">Vinhos</a></li>
     <li><a href="#reservas">Reservas</a></li>
   </ul>
-  <p class="label">Ter–Sáb · 19h às 23h30 · Vila Madalena, São Paulo</p>
+  <p class="label">Ter–Sáb · 19h às 23h30 · Alfama, Lisboa</p>
 </div>
 
 <main id="main">
 <!-- HERO -->
 <section class="hero" aria-label="Lume">
-  <div class="hero-media"><img src="assets/img/hero-fogo.jpg" alt="Peixes inteiros assando sobre brasa numa lareira de pedra" fetchpriority="high"></div>
+  <div class="hero-media"><img src="assets/img/hero-fogo.jpg" alt="Peixes inteiros a assar sobre brasa numa lareira de pedra" fetchpriority="high"></div>
   <div class="hero-inner">
     <div class="hero-top">
       <p data-hero>Cozinha de fogo e mar. Nove tempos cozidos na brasa, à volta de uma única lareira de lenha, para vinte e quatro pessoas por noite.</p>
       <div class="hero-meta" data-hero>
         <span><b>Terça a sábado</b>19h às 23h30</span>
-        <span><b>Vila Madalena</b>São Paulo</span>
+        <span><b>Alfama</b>Lisboa</span>
       </div>
     </div>
     <h1 class="wordmark" data-split data-hero-word>Lume</h1>
     <div class="hero-foot" data-hero>
-      <span class="scroll-cue"><i></i>Role para entrar</span>
-      <span>Menu degustação · R$ 640</span>
+      <span class="scroll-cue"><i></i>Deslize para entrar</span>
+      <span>Menu de degustação · 145 €</span>
     </div>
   </div>
 </section>
@@ -402,8 +402,8 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
   <div class="mf-stage">
     <div class="mf-bg" aria-hidden="true"></div>
     <div class="mf-in">
-      <span class="label" id="mf">Cozinha de fogo · Vila Madalena</span>
-      <p class="big" id="scrub">Não temos fogão. Temos uma lareira de lenha, um peixe que chegou de manhã e a paciência de esperar a brasa ficar <em>certa</em>. Aqui nada tem pressa. O resto é tempo.</p>
+      <span class="label" id="mf">Cozinha de fogo · Alfama</span>
+      <p class="big" id="scrub">Não temos fogão. Temos uma lareira de lenha, um peixe que chegou de manhã e a paciência de esperar que a brasa fique <em>certa</em>. Aqui nada tem pressa. O resto é tempo.</p>
     </div>
   </div>
   <div class="manifesto-foot">
@@ -418,23 +418,23 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
   <div class="wrap">
     <div class="sec-head">
       <h2 id="menu-h" data-split>O menu <em>de hoje</em></h2>
-      <p data-rise>Um único percurso, servido a todas as mesas. Muda conforme o que o barco e a horta trazem. Avisamos restrições na reserva.</p>
+      <p data-rise>Um único percurso, servido a todas as mesas. Muda conforme o que o barco e a horta trazem. Indique restrições alimentares na reserva.</p>
     </div>
     <ol class="menu-list" id="dishes">
-      <li class="dish" data-rise data-img-src="assets/img/prato-ouro.jpg"><span class="n num">01</span><h3>Pão de fermentação longa</h3><span class="tag">Brasa</span><p>Manteiga de garrafa defumada na lenha, flor de sal.</p></li>
-      <li class="dish" data-rise data-img-src="assets/img/sardinhas.jpg"><span class="n num">02</span><h3>Sardinha na grelha</h3><span class="tag">Mar</span><p>Tomate verde, limão-cravo, pão torrado no fogo.</p></li>
+      <li class="dish" data-rise data-img-src="assets/img/prato-ouro.jpg"><span class="n num">01</span><h3>Pão de fermentação longa</h3><span class="tag">Brasa</span><p>Manteiga fumada na lenha, flor de sal.</p></li>
+      <li class="dish" data-rise data-img-src="assets/img/sardinhas.jpg"><span class="n num">02</span><h3>Sardinha na grelha</h3><span class="tag">Mar</span><p>Tomate verde, limão, pão torrado no fogo.</p></li>
       <li class="dish" data-rise data-img-src="assets/img/prato-branco.jpg"><span class="n num">03</span><h3>Ostra e pepino</h3><span class="tag">Mar</span><p>Água de pepino gelada, óleo de coentro queimado.</p></li>
-      <li class="dish" data-rise data-img-src="assets/img/prato-peixe.jpg"><span class="n num">04</span><h3>Peixe do dia na folha</h3><span class="tag">Brasa · Mar</span><p>Assado em folha de bananeira, tucupi reduzido, ervas da horta.</p></li>
+      <li class="dish" data-rise data-img-src="assets/img/prato-peixe.jpg"><span class="n num">04</span><h3>Peixe do dia na folha</h3><span class="tag">Brasa · Mar</span><p>Assado em folha de figueira, caldo de espinhas reduzido, ervas da horta.</p></li>
       <li class="dish" data-rise data-img-src="assets/img/prato-molho.jpg"><span class="n num">05</span><h3>Cogumelos na cinza</h3><span class="tag">Horta</span><p>Gema curada, caldo escuro de cogumelos, alho negro.</p></li>
       <li class="dish" data-rise data-img-src="assets/img/prato-carne.jpg"><span class="n num">06</span><h3>Barriga de porco</h3><span class="tag">Brasa</span><p>Doze horas no calor residual, cebola tostada, mostarda de ervas.</p></li>
-      <li class="dish" data-rise data-img-src="assets/img/peixe-fogo.jpg"><span class="n num">07</span><h3>Costela de peixe no varal</h3><span class="tag">Brasa · Mar</span><p>Pendurada sobre a lenha, farofa de pão, pimenta-de-cheiro.</p></li>
-      <li class="dish" data-rise data-img-src="assets/img/chef-molho.jpg"><span class="n num">08</span><h3>Mandioca e rapadura</h3><span class="tag">Doce</span><p>Bolo úmido, sorvete de rapadura queimada, sal defumado.</p></li>
-      <li class="dish" data-rise data-img-src="assets/img/mesa.jpg"><span class="n num">09</span><h3>Café, cacau e brasa</h3><span class="tag">Fim</span><p>Café coado na mesa, pequenos doces feitos no forno a lenha.</p></li>
+      <li class="dish" data-rise data-img-src="assets/img/peixe-fogo.jpg"><span class="n num">07</span><h3>Costela de peixe no varal</h3><span class="tag">Brasa · Mar</span><p>Pendurada sobre a lenha, migas de pão, piri-piri.</p></li>
+      <li class="dish" data-rise data-img-src="assets/img/chef-molho.jpg"><span class="n num">08</span><h3>Batata-doce e mel</h3><span class="tag">Doce</span><p>Bolo húmido, gelado de mel queimado, sal fumado.</p></li>
+      <li class="dish" data-rise data-img-src="assets/img/mesa.jpg"><span class="n num">09</span><h3>Café, cacau e brasa</h3><span class="tag">Fim</span><p>Café de filtro à mesa, pequenos doces feitos no forno a lenha.</p></li>
     </ol>
     <div class="menu-foot">
-      <div class="price" data-rise><b class="num">R$ 640</b><span>Menu degustação, por pessoa</span></div>
-      <div class="price" data-rise><b class="num">R$ 380</b><span>Harmonização de vinhos, por pessoa</span></div>
-      <p class="menu-note" data-rise>Cerca de três horas à mesa. Versão sem carne disponível com 48 horas de aviso. Serviço não incluso.</p>
+      <div class="price" data-rise><b class="num">145 €</b><span>Menu de degustação, por pessoa</span></div>
+      <div class="price" data-rise><b class="num">85 €</b><span>Harmonização de vinhos, por pessoa</span></div>
+      <p class="menu-note" data-rise>Cerca de três horas à mesa. Versão sem carne disponível com 48 horas de antecedência. Serviço não incluído.</p>
     </div>
   </div>
 </section>
@@ -446,23 +446,23 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
     <div class="ch-intro">
       <span class="label">O fogo</span>
       <h2 id="fogo-h" data-split>Quatro coisas <em>que não apressamos</em></h2>
-      <p data-rise>A lareira é acesa às duas da tarde. Até o primeiro prato sair, a lenha já virou brasa três vezes.</p>
+      <p data-rise>A lareira é acesa às duas da tarde. Até ao primeiro prato sair, a lenha já se fez brasa três vezes.</p>
     </div>
     <article class="ch">
       <figure><img src="assets/img/peixe-fogo.jpg" alt="Peixe aberto pendurado numa grelha vertical sobre chamas" loading="lazy"></figure>
-      <div class="ch-cap"><span class="roman">I</span><div><h3>Brasa</h3><p>Lenha de laranjeira e goiabeira, nunca carvão. Cada madeira dá um calor e um cheiro diferente.</p></div></div>
+      <div class="ch-cap"><span class="roman">I</span><div><h3>Brasa</h3><p>Lenha de laranjeira e azinho, nunca carvão. Cada madeira dá um calor e um cheiro diferente.</p></div></div>
     </article>
     <article class="ch">
       <figure><img src="assets/img/sardinhas.jpg" alt="Sardinhas inteiras sobre uma grelha" loading="lazy"></figure>
-      <div class="ch-cap"><span class="roman">II</span><div><h3>Mar</h3><p>Compramos o que os barcos de Ubatuba trazem. Se não há peixe bom, o menu muda.</p></div></div>
+      <div class="ch-cap"><span class="roman">II</span><div><h3>Mar</h3><p>Compramos o que os barcos de Sesimbra trazem. Se não há peixe bom, o menu muda.</p></div></div>
     </article>
     <article class="ch">
-      <figure><img src="assets/img/chef-molho.jpg" alt="Cozinheiro servindo molho escuro com uma concha sobre pratos brancos" loading="lazy"></figure>
+      <figure><img src="assets/img/chef-molho.jpg" alt="Cozinheiro a servir molho escuro com uma concha sobre pratos brancos" loading="lazy"></figure>
       <div class="ch-cap"><span class="roman">III</span><div><h3>Mão</h3><p>Seis pessoas na cozinha, todas à vista da sala. Nada é finalizado longe dos seus olhos.</p></div></div>
     </article>
     <article class="ch">
       <figure><img src="assets/img/mesa.jpg" alt="Mesa posta com taças de vinho à luz baixa" loading="lazy"></figure>
-      <div class="ch-cap"><span class="roman">IV</span><div><h3>Mesa</h3><p>Uma sessão por noite. A mesa é sua até a última brasa apagar.</p></div></div>
+      <div class="ch-cap"><span class="roman">IV</span><div><h3>Mesa</h3><p>Uma sessão por noite. A mesa é sua até à última brasa se apagar.</p></div></div>
     </article>
   </div>
 </section>
@@ -471,14 +471,14 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 <section class="sec" id="chef" aria-labelledby="chef-h">
   <div class="wrap chef">
     <div>
-      <figure data-img><img src="assets/img/chef.jpg" alt="Chef finalizando um prato com pinça na cozinha" loading="lazy" data-par><figcaption>Rafael Arraes, chef</figcaption></figure>
+      <figure data-img><img src="assets/img/chef.jpg" alt="Chef a finalizar um prato com pinça na cozinha" loading="lazy" data-par><figcaption>Rafael Abrantes, chef</figcaption></figure>
     </div>
     <div>
       <span class="label" data-rise>A cozinha</span>
       <h2 id="chef-h" data-split>Cozinhar é <em>escutar</em> o fogo.</h2>
-      <blockquote data-rise>“Quando a brasa está certa, ela fica em silêncio. É aí que o peixe entra.”</blockquote>
-      <p class="bio" data-rise>Rafael Arraes cresceu em Paraty, entre barcos e fogões a lenha. Abriu o Lume para voltar a cozinhar como se cozinhava em casa: sem gás, sem pressa, com o que o dia oferece.</p>
-      <p class="bio" data-rise>A equipe é pequena de propósito. Quem cozinha também serve, explica o prato e conta de onde veio o peixe.</p>
+      <blockquote data-rise>“Quando a brasa está certa, fica em silêncio. É aí que o peixe entra.”</blockquote>
+      <p class="bio" data-rise>Rafael Abrantes cresceu em Peniche, entre barcos e fogões a lenha. Abriu o Lume para voltar a cozinhar como se cozinhava em casa: sem gás, sem pressa, com o que o dia oferece.</p>
+      <p class="bio" data-rise>A equipa é pequena de propósito. Quem cozinha também serve, explica o prato e conta de onde veio o peixe.</p>
       <div class="chef-small">
         <figure data-img><img src="assets/img/prato-peixe.jpg" alt="Peixe com crosta dourada sobre prato branco" loading="lazy" data-par></figure>
         <figure data-img><img src="assets/img/prato-molho.jpg" alt="Prato com molho escuro e ervas sobre mesa de madeira" loading="lazy" data-par></figure>
@@ -494,7 +494,7 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
     <figure class="g g2" data-img><img src="assets/img/mesa.jpg" alt="Mesa posta com taças e guardanapos de linho à luz de vela" loading="lazy" data-par></figure>
     <p class="gallery-cap" data-rise>Uma sala só, luz de vela e o estalo da lenha ao fundo. <em>Vinte e quatro lugares.</em></p>
     <figure class="g g3" data-img><img src="assets/img/prato-ouro.jpg" alt="Prato com farofa dourada sobre mesa de mármore escuro" loading="lazy" data-par></figure>
-    <figure class="g g4" data-img><img src="assets/img/salao-luzes.jpg" alt="Salão escuro com luminárias douradas sobre as mesas" loading="lazy" data-par></figure>
+    <figure class="g g4" data-img><img src="assets/img/salao-luzes.jpg" alt="Sala escura com candeeiros dourados sobre as mesas" loading="lazy" data-par></figure>
     <figure class="g g5" data-img><img src="assets/img/prato-branco.jpg" alt="Prato branco com peixe e ervas sobre fundo escuro" loading="lazy" data-par></figure>
   </div>
 </section>
@@ -507,12 +507,12 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
       <h2 id="vinho-h" data-split>Vinhos de <em>quem planta</em></h2>
       <p data-rise>Cento e quarenta rótulos de pequenos produtores, a maioria de fermentação natural. A harmonização acompanha os nove tempos; quem prefere escolher a garrafa conversa com a sommelière à mesa.</p>
       <ul class="wine-list">
-        <li data-rise>Harmonização clássica<span class="num">R$ 380</span></li>
-        <li data-rise>Harmonização sem álcool, fermentados da casa<span class="num">R$ 190</span></li>
-        <li data-rise>Taxa de rolha, por garrafa<span class="num">R$ 120</span></li>
+        <li data-rise>Harmonização clássica<span class="num">85 €</span></li>
+        <li data-rise>Harmonização sem álcool, fermentados da casa<span class="num">45 €</span></li>
+        <li data-rise>Taxa de rolha, por garrafa<span class="num">25 €</span></li>
       </ul>
     </div>
-    <figure data-img><img src="assets/img/vinho.jpg" alt="Vinho tinto sendo decantado numa taça junto à adega" loading="lazy" data-par></figure>
+    <figure data-img><img src="assets/img/vinho.jpg" alt="Vinho tinto a ser decantado numa taça junto à adega" loading="lazy" data-par></figure>
   </div>
 </section>
 
@@ -522,15 +522,15 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
     <div>
       <span class="label">Reservas</span>
       <h2 id="res-h" data-split>Guarde <em>uma noite</em></h2>
-      <p class="intro">Abrimos as reservas no primeiro dia de cada mês, para o mês seguinte. Mesas de duas a seis pessoas; para grupos maiores, fale com a gente.</p>
+      <p class="intro">Abrimos as reservas no primeiro dia de cada mês, para o mês seguinte. Mesas de duas a seis pessoas; para grupos maiores, fale connosco.</p>
       <div class="r-info" id="visita">
-        <div><b>Endereço</b>Vila Madalena<br>São Paulo, SP</div>
+        <div><b>Morada</b>Alfama<br>Lisboa</div>
         <div><b>Horário</b>Terça a sábado<br>Sessão única, 19h30</div>
-        <div><b>Contato</b><a href="mailto:mesa@lume.example">mesa@lume.example</a></div>
+        <div><b>Contacto</b><a href="mailto:mesa@lume.example">mesa@lume.example</a></div>
         <div><b>Cancelamento</b>Gratuito até 48h antes</div>
       </div>
     </div>
-    <div class="r-cta"><p>Escolha pessoas, dia e horário em poucos toques. Confirmamos por e-mail em até 24 horas.</p><button class="btn-dark" type="button" data-res><span>Reservar mesa</span><span aria-hidden="true">→</span></button></div>
+    <div class="r-cta"><p>Escolha pessoas, dia e horário em poucos toques. Confirmamos por e-mail no prazo de 24 horas.</p><button class="btn-dark" type="button" data-res><span>Reservar mesa</span><span aria-hidden="true">→</span></button></div>
   </div>
 </section>
 </main>
@@ -569,11 +569,11 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
   <div class="f-grid">
     <div>
       <span class="label">Lume</span>
-      <p>Cozinha de fogo e mar. Menu degustação de terça a sábado, numa única sessão.</p>
-      <form class="news" id="news" novalidate><label class="label" for="n-mail" style="position:absolute;left:-999px">E-mail para a carta mensal</label><input id="n-mail" type="email" placeholder="Seu e-mail para a carta do mês" required><button type="submit">Assinar</button></form>
+      <p>Cozinha de fogo e mar. Menu de degustação de terça a sábado, numa única sessão.</p>
+      <form class="news" id="news" novalidate><label class="label" for="n-mail" style="position:absolute;left:-999px">E-mail para a carta mensal</label><input id="n-mail" type="email" placeholder="O seu e-mail para a carta do mês" required><button type="submit">Subscrever</button></form>
     </div>
-    <div><span class="label">Visita</span><ul><li>Vila Madalena</li><li>São Paulo, SP</li><li>Ter–Sáb, 19h30</li></ul></div>
-    <div><span class="label">Contato</span><ul><li><a href="mailto:mesa@lume.example">mesa@lume.example</a></li><li><a href="#reservas">Reservas</a></li><li><a href="#">Eventos privados</a></li></ul></div>
+    <div><span class="label">Visita</span><ul><li>Alfama</li><li>Lisboa</li><li>Ter–Sáb, 19h30</li></ul></div>
+    <div><span class="label">Contacto</span><ul><li><a href="mailto:mesa@lume.example">mesa@lume.example</a></li><li><a href="#reservas">Reservas</a></li><li><a href="#">Eventos privados</a></li></ul></div>
     <div><span class="label">Siga</span><ul><li><a href="#">Instagram</a></li><li><a href="#">Carta do mês</a></li></ul></div>
   </div>
   <div class="f-word" aria-hidden="true">Lume</div>
@@ -581,7 +581,7 @@ footer{padding:clamp(90px,12vw,160px) var(--pad) 28px;overflow:hidden}
 </footer>
 
 <script>
-window.RS = { closed: [0, 1], max: 6, locale: 'pt-BR', slots: () => ['19h30', '20h00', '20h30'], msg: (n, p, d, t, c) => `${n}, pedimos ${p} ${p > 1 ? 'lugares' : 'lugar'} para ${d}, às ${t}. A confirmação chega em ${c} em até 24 horas.` };
+window.RS = { closed: [0, 1], max: 6, locale: 'pt-PT', slots: () => ['19h30', '20h00', '20h30'], msg: (n, p, d, t, c) => `${n}, pedimos ${p} ${p > 1 ? 'lugares' : 'lugar'} para ${d}, às ${t}. A confirmação chega a ${c} no prazo de 24 horas.` };
 /* reservation sheet (shared model). Config: RS = { closed, slots(day), max, locale, msg(n, p, d, t, contact) } */
 (() => {
   const C = window.RS, root = document.documentElement, sheet = document.getElementById('rs'), f = document.getElementById('rs-form');
@@ -672,7 +672,7 @@ window.RS = { closed: [0, 1], max: 6, locale: 'pt-BR', slots: () => ['19h30', '2
 /* ── motion ── */
 addEventListener('DOMContentLoaded', () => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(pointer: fine)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
   const loader = document.querySelector('.loader');
 
   document.querySelectorAll('[data-split]').forEach(el => {
@@ -799,7 +799,7 @@ addEventListener('DOMContentLoaded', () => {
       el.addEventListener('mouseenter', () => { c.classList.add('big'); cl.textContent = txt; });
       el.addEventListener('mouseleave', () => c.classList.remove('big'));
     });
-    big('.ch figure', 'Role');
+    big('.ch figure', 'Deslize');
     big('.g, .chef figure, .wine figure', 'Lume');
   } else c.remove();
 
